@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vプロ 特典ツール集 ｜ 編集を爆速にする6つのツール</title>
+<meta name="description" content="Vプロ受講生向け：Premiere Proプラグイン2本＋ChatGPT GPT4本の使い方をまとめた特典ページ">
+<style>
+  :root{
+    --bg:#0c0f1a;
+    --bg2:#11152400;
+    --card:#161b2e;
+    --card2:#1c2238;
+    --line:#2a3150;
+    --text:#e8ecf7;
+    --sub:#9aa3c0;
+    --accent:#5b8cff;
+    --accent2:#7c5cff;
+    --green:#2bd47a;
+    --amber:#ffb648;
+    --pink:#ff6ba8;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(1200px 600px at 10% -10%,rgba(91,140,255,.18),transparent 60%),
+      radial-gradient(1000px 500px at 100% 0%,rgba(124,92,255,.16),transparent 55%),
+      var(--bg);
+    line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* HERO */
+  header.hero{
+    text-align:center;
+    padding:72px 20px 40px;
+  }
+  .badge{
+    display:inline-block;
+    font-size:13px;letter-spacing:.12em;
+    color:var(--accent);
+    border:1px solid var(--line);
+    background:rgba(91,140,255,.08);
+    padding:6px 16px;border-radius:999px;
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(28px,5vw,46px);
+    line-height:1.35;
+    margin:0 0 18px;
+    font-weight:800;
+    letter-spacing:.01em;
+  }
+  .hero h1 .grad{
+    background:linear-gradient(90deg,var(--accent),var(--accent2) 60%,var(--pink));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{
+    color:var(--sub);
+    font-size:clamp(15px,2.4vw,18px);
+    max-width:660px;margin:0 auto;
+  }
+  .hero .meta{
+    margin-top:26px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+  }
+  .pill{
+    font-size:13px;color:var(--sub);
+    border:1px solid var(--line);background:var(--card);
+    padding:7px 14px;border-radius:999px;
+  }
+
+  /* NAV */
+  nav.toc{
+    position:sticky;top:0;z-index:30;
+    backdrop-filter:blur(10px);
+    background:rgba(12,15,26,.72);
+    border-bottom:1px solid var(--line);
+  }
+  nav.toc .wrap{display:flex;gap:8px;overflow-x:auto;padding:12px 20px}
+  nav.toc a{
+    white-space:nowrap;font-size:13.5px;color:var(--sub);
+    text-decoration:none;padding:7px 14px;border-radius:999px;border:1px solid transparent;
+  }
+  nav.toc a:hover{color:var(--text);border-color:var(--line);background:var(--card)}
+
+  /* SECTION */
+  section{padding:54px 0 10px}
+  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  .sec-head .num{
+    font-size:13px;font-weight:700;color:var(--accent);
+    border:1px solid var(--line);border-radius:8px;padding:4px 10px;background:var(--card);
+  }
+  .sec-head h2{font-size:clamp(21px,3.4vw,28px);margin:0;font-weight:800}
+  .sec-sub{color:var(--sub);margin:0 0 28px;font-size:15px}
+
+  /* CARD */
+  .card{
+    background:linear-gradient(180deg,var(--card),var(--card2));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:28px;
+    margin-bottom:22px;
+    box-shadow:var(--shadow);
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:3px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2),var(--pink));
+    opacity:.85;
+  }
+  .card .top{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
+  .ico{
+    flex:0 0 auto;width:56px;height:56px;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;font-size:28px;
+    background:rgba(91,140,255,.12);border:1px solid var(--line);
+  }
+  .card h3{margin:0;font-size:21px;font-weight:800;letter-spacing:.01em}
+  .card .tag{
+    display:inline-block;margin-top:6px;font-size:12px;color:var(--accent);
+    background:rgba(91,140,255,.1);border:1px solid var(--line);
+    padding:3px 10px;border-radius:999px;
+  }
+  .card .lead{color:var(--text);margin:14px 0 4px;font-size:15.5px}
+  .card .desc{color:var(--sub);font-size:14.5px;margin:0}
+
+  .block{margin-top:20px}
+  .block h4{
+    font-size:13px;letter-spacing:.08em;color:var(--sub);
+    margin:0 0 12px;text-transform:none;font-weight:700;
+    display:flex;align-items:center;gap:8px;
+  }
+  .block h4::before{content:"";width:14px;height:2px;background:var(--accent);border-radius:2px;display:inline-block}
+
+  ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+  ol.steps li{
+    counter-increment:s;position:relative;padding:8px 0 8px 40px;
+    font-size:14.5px;border-bottom:1px dashed var(--line);
+  }
+  ol.steps li:last-child{border-bottom:none}
+  ol.steps li::before{
+    content:counter(s);position:absolute;left:0;top:8px;
+    width:26px;height:26px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#fff;font-size:13px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+  ul.list{margin:0;padding-left:0;list-style:none}
+  ul.list li{position:relative;padding:5px 0 5px 22px;font-size:14px;color:var(--sub)}
+  ul.list li::before{content:"";position:absolute;left:4px;top:13px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+
+  /* color legend for framecheck */
+  .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .lg{font-size:13px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card2)}
+  .lg.red{color:#ff7a7a}.lg.amber{color:var(--amber)}.lg.grey{color:#b9c0da}.lg.green{color:var(--green)}
+
+  /* buttons */
+  .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+  .btn{
+    text-decoration:none;font-size:14.5px;font-weight:700;
+    padding:13px 22px;border-radius:12px;display:inline-flex;align-items:center;gap:9px;
+    border:1px solid var(--line);transition:transform .12s ease,box-shadow .12s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;
+    box-shadow:0 8px 20px rgba(91,140,255,.35);
+  }
+  .btn.ghost{background:var(--card2);color:var(--text)}
+  .btn .ar{opacity:.7}
+
+  .note{
+    margin-top:18px;font-size:13.5px;color:var(--sub);
+    background:rgba(255,182,72,.07);border:1px solid rgba(255,182,72,.25);
+    border-radius:12px;padding:12px 16px;
+  }
+  .note b{color:var(--amber)}
+
+  /* common install steps */
+  .common{
+    background:linear-gradient(180deg,#13182b,#10142400);
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 28px;margin-bottom:30px;
+  }
+  .common h3{margin:0 0 4px;font-size:18px}
+  .common p{color:var(--sub);margin:0 0 18px;font-size:14px}
+
+  /* example I/O */
+  .io{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+  .io .box{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .io .box .ttl{font-size:12px;color:var(--accent);font-weight:700;margin-bottom:8px;letter-spacing:.04em}
+  .io .box p{margin:0;font-size:14px;color:var(--text);white-space:pre-line}
+  @media(max-width:640px){.io{grid-template-columns:1fr}}
+
+  /* faq */
+  details{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:10px;overflow:hidden}
+  details summary{cursor:pointer;padding:15px 18px;font-size:14.5px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"＋";color:var(--accent);font-weight:700}
+  details[open] summary::after{content:"−"}
+  details .body{padding:0 18px 16px;color:var(--sub);font-size:14px}
+
+  footer{padding:50px 20px 70px;text-align:center;color:var(--sub);font-size:13px;border-top:1px solid var(--line);margin-top:40px}
+  footer .support{
+    display:inline-block;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:18px 26px;margin-bottom:22px;color:var(--text);font-size:14.5px;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">V-PRO 受講生 特典</span>
+    <h1>編集を<span class="grad">爆速</span>にする<br>6つのツール</h1>
+    <p>Premiere Pro プラグイン2本と、動画編集者向け ChatGPT（GPTs）4本。<br>導入も使い方も、このページだけで完結します。</p>
+    <div class="meta">
+      <span class="pill">🔌 Premiereプラグイン ×2</span>
+      <span class="pill">🤖 ChatGPT GPTs ×4</span>
+      <span class="pill">💴 すべて受講生特典（無料）</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#plugins">Premiereプラグイン</a>
+    <a href="#install">共通インストール</a>
+    <a href="#aicut">AI Cut</a>
+    <a href="#framecheck">FrameCheck</a>
+    <a href="#gpts">ChatGPT GPTs</a>
+    <a href="#telop-hl">ハイレベルテロップ</a>
+    <a href="#telop-base">テロップベース</a>
+    <a href="#client-msg">クライアントメッセージ</a>
+    <a href="#sales">営業文生成</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</nav>
+
+<!-- ============ PLUGINS ============ -->
+<section id="plugins">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">PART 1</span><h2>Premiere Pro プラグイン</h2></div>
+    <p class="sec-sub">Premiereの「ウィンドウ ＞ 拡張機能」に追加されるパネル。どちらも<b>デモ版（無料特典）</b>です。</p>
+
+    <!-- common install -->
+    <div class="common" id="install">
+      <h3>🛠 共通インストール（3ステップ）</h3>
+      <p>2本とも導入の流れはほぼ同じです。詳細・トラブル対処は各マニュアルに記載しています。</p>
+      <ol class="steps">
+        <li><b>ZIPを解凍する。</b>解凍せずZIPのままだと動きません。Macは<b>Sequoia以降のみ</b>、ターミナルで検証ロック解除（各マニュアルのStep0参照）。</li>
+        <li><b>インストーラをダブルクリック。</b>Mac→<b>install_mac.command</b>／Win→<b>install_win.bat</b>。「Installation complete!」が出れば成功。<br>※AI Cutのみ、続けて<b>setup_python</b>（依存ライブラリの自動導入・10〜25分）が必要です。</li>
+        <li><b>Premiere Proを完全終了→再起動。</b>（Mac:⌘+Q／Win:Ctrl+Q。×だけでは裏で動いたままで反映されません）<br>「ウィンドウ ＞ 拡張機能」にパネルが追加されます。</li>
+      </ol>
+    </div>
+
+    <!-- AI CUT -->
+    <div class="card" id="aicut">
+      <div class="top">
+        <div class="ico">✂️</div>
+        <div>
+          <h3>AI Cut <span style="font-size:14px;color:var(--sub)">（カットプラグイン・デモ版）</span></h3>
+          <span class="tag">無音・フィラー・言い直しを自動カット</span>
+        </div>
+      </div>
+      <p class="lead">トーク動画を解析して、無音区間・フィラー（「えー」「あのー」）・言い直しを自動検出。Premiereに取り込めるカット済みシーケンス（FCP7 XML）を生成します。</p>
+
+      <div class="block">
+        <h4>使い方</h4>
+        <ol class="steps">
+          <li>Premiereで対象シーケンス（<b>3分以下</b>の動画を含む）を開く</li>
+          <li>パネルの「<b>ソース動画を検出</b>」をクリック</li>
+          <li>「<b>無音カット実行（デモ）</b>」をクリック（音声抽出→解析→DEMO_付きXMLを生成）</li>
+          <li>「<b>XMLをPremiereに取込</b>」でカット済みシーケンスを読み込み</li>
+        </ol>
+      </div>
+
+      <div class="block">
+        <h4>動作環境・デモ版の制限</h4>
+        <ul class="list">
+          <li>Premiere Pro 2020以降／Mac・Windows両対応</li>
+          <li>初回のみ約2GBのダウンロード（PyTorch等）。インターネット接続が必要</li>
+          <li>デモ版：3分以下のみ／Whisper small固定／テンポ「標準」固定／シーケンス名に <b>DEMO_</b> が付く</li>
+        </ul>
+      </div>
+
+      <div class="note">💡 <b>正式版とデモは同じPCに並存できます</b>（Plugin IDが異なるため両方が拡張機能メニューに並びます）。</div>
+
+      <div class="btns">
+        <a class="btn primary" href="https://drive.google.com/file/d/1Hr73hdj0BX7M1JcN5aiUpROQPffh4r9g/view" target="_blank" rel="noopener">⬇️ プラグイン本体（ZIP）<span class="ar">↗</span></a>
+        <a class="btn ghost" href="https://docs.google.com/spreadsheets/d/1SaWbnWEoaJWMa2QZaik0-Qk2UcbQMCYYZB1USMUkMCM/edit" target="_blank" rel="noopener">📖 導入マニュアル<span class="ar">↗</span></a>
+      </div>
+    </div>
+
+    <!-- FRAMECHECK -->
+    <div class="card" id="framecheck">
+      <div class="top">
+        <div class="ico">📐</div>
+        <div>
+          <h3>FrameCheck <span style="font-size:14px;color:var(--sub)">（フレームズレチェッカー・デモ版）</span></h3>
+          <span class="tag">テロップ・インサートのフレームズレを検出</span>
+        </div>
+      </div>
+      <p class="lead">複数のビデオトラックの開始/終了フレームを比較し、テロップやインサートの「1フレームのズレ」を自動検出。完全ローカル動作・API不要・無料です。</p>
+
+      <div class="block">
+        <h4>使い方（1分で覚えられます）</h4>
+        <ol class="steps">
+          <li>編集中のシーケンスをアクティブにする（タイムラインをクリック）</li>
+          <li>パネル上部「対象トラック」で、検出したいビデオトラックを<b>2つ以上</b>チェック（例：素材V1＋テロップV3＋インサートV4）</li>
+          <li>許容ずれ閾値を選ぶ（<b>1F</b>=厳密／<b>2F</b>=推奨／<b>3F</b>=緩め）→ 実行</li>
+        </ol>
+      </div>
+
+      <div class="block">
+        <h4>結果の見方</h4>
+        <div class="legend">
+          <span class="lg red">🔴 赤(1Fずれ)：最優先で要修正</span>
+          <span class="lg amber">🟠 オレンジ(2F)：シーンにより許容</span>
+          <span class="lg grey">⚪ グレー(3F)：意図的オフセットの可能性</span>
+          <span class="lg green">🟢 緑(0F一致)：ONのときだけ表示</span>
+        </div>
+      </div>
+
+      <div class="block">
+        <h4>動作環境</h4>
+        <ul class="list">
+          <li>Premiere Pro 2020〜2026／Mac・Windows両対応</li>
+          <li>追加ソフト・追加課金・API契約・ネット接続すべて不要</li>
+          <li>本デモ版はビデオトラックのみが対象（音声トラックは非対応）</li>
+        </ul>
+      </div>
+
+      <div class="btns">
+        <a class="btn primary" href="https://drive.google.com/file/d/1erkJaXAd4diVbG7u-Hb-z72NgtPnRt7E/view" target="_blank" rel="noopener">⬇️ プラグイン本体（ZIP）<span class="ar">↗</span></a>
+        <a class="btn ghost" href="https://docs.google.com/spreadsheets/d/1kuJSGnD668PQ00Al0hYXnA3LV8hwz3ydeARFy5MZuBs/edit" target="_blank" rel="noopener">📖 使い方マニュアル<span class="ar">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GPTs ============ -->
+<section id="gpts">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">PART 2</span><h2>ChatGPT GPTs</h2></div>
+    <p class="sec-sub">リンクを開くだけで使える専用AI。<b>ChatGPTのアカウント（無料可）</b>でログインして使ってください。ボタンから開いて、あとは指示通り入力するだけです。</p>
+
+    <!-- HIGH LEVEL TELOP -->
+    <div class="card" id="telop-hl">
+      <div class="top">
+        <div class="ico">🎬</div>
+        <div>
+          <h3>ハイレベルテロップジェネレーター</h3>
+          <span class="tag">雰囲気を伝えるだけで「文字入りテロップ画像」を生成</span>
+        </div>
+      </div>
+      <p class="lead">テロップの“雰囲気”を伝えるだけで、テレビ番組級の質感の<b>文字入りテロップ画像</b>を生成。緑バックで出力されるので、Premiereの<b>Ultraキー</b>やCapCutの<b>クロマキー</b>で背景を抜いてそのまま使えます。</p>
+
+      <div class="block">
+        <h4>使い方</h4>
+        <ol class="steps">
+          <li>「雰囲気」＋（任意で）「色」「文言」「動画フォーマット」を伝える</li>
+          <li>1案目（本命）→ 2案目（同じ文言で装飾違い）の<b>2枚</b>が生成される</li>
+          <li>画像を保存→タイムラインに乗せて緑を透過。「もっとギラギラに」等の追い注文もOK</li>
+        </ol>
+      </div>
+
+      <div class="block">
+        <h4>入力・出力イメージ</h4>
+        <div class="io">
+          <div class="box"><div class="ttl">▼ 入力</div><p>上品なビジネス系で。文言は「売上3倍」、横16:9で</p></div>
+          <div class="box"><div class="ttl">▼ 出力</div><p>緑バックに「売上3倍」のテロップ画像が2案。それぞれ抜き方Tips付き</p></div>
+        </div>
+      </div>
+
+      <div class="note">⚠️ <b>透明背景PNGは画像生成AIの仕様で出せません。</b>緑バック＋クロマキーで5秒で抜ける運用です（手順は各画像の下に表示）。文言指定がない場合は「カズマル」で生成されます。</div>
+
+      <div class="btns">
+        <a class="btn primary" href="https://chatgpt.com/g/g-6a0e448026cc81918d3018b646bf8be2-haireheruterotuhusienereta" target="_blank" rel="noopener">🤖 このGPTを開く<span class="ar">↗</span></a>
+      </div>
+    </div>
+
+    <!-- TELOP BASE -->
+    <div class="card" id="telop-base">
+      <div class="top">
+        <div class="ico">🎨</div>
+        <div>
+          <h3>テロップベースジェネレーター</h3>
+          <span class="tag">1行プロンプトで「文字なしのテロップ下地」を生成</span>
+        </div>
+      </div>
+      <p class="lead">1行のプロンプトで、動画に重ねて使う<b>テロップベース（下地のバー・吹き出し・リボン等／文字は入らない）</b>を生成。こちらも緑バック出力で、クロマキーで抜いて自分の文字を乗せて使います。</p>
+
+      <div class="block">
+        <h4>ハイレベルテロップとの使い分け</h4>
+        <ul class="list">
+          <li><b>ハイレベルテロップ</b>＝文字込みで完成したテロップが欲しいとき</li>
+          <li><b>テロップベース</b>＝下地だけ欲しい・文字はPremiere側で自分で打ちたいとき</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h4>使い方</h4>
+        <ol class="steps">
+          <li>「赤系で勢いのある縦動画用」のように<b>1行</b>で指示</li>
+          <li>本命＋派生の<b>2案</b>（色・形状・装飾違い）が別画像で生成される</li>
+          <li>緑を抜いて配置→上に好きな文字を打つ。「角丸20pxで」等の調整もOK</li>
+        </ol>
+      </div>
+
+      <div class="note">⚠️ テロップ“ベース”なので<b>文字は入りません</b>（仕様）。透明背景PNGも非対応で、緑バック＋クロマキー運用です。</div>
+
+      <div class="btns">
+        <a class="btn primary" href="https://chatgpt.com/g/g-6a0bbf7bb4f48191a35cc00dd57f5bc6-terotuhuhesusienereta" target="_blank" rel="noopener">🤖 このGPTを開く<span class="ar">↗</span></a>
+      </div>
+    </div>
+
+    <!-- CLIENT MESSAGE -->
+    <div class="card" id="client-msg">
+      <div class="top">
+        <div class="ico">💬</div>
+        <div>
+          <h3>クライアントメッセージ変換AI</h3>
+          <span class="tag">ざっくり内容→Slack/ChatWork用の丁寧なチャット文</span>
+        </div>
+      </div>
+      <p class="lead">伝えたい内容を“ざっくり”入れるだけで、依頼主に送れる<b>丁寧なビジネスチャット文</b>に変換。Slack・ChatWork向けの、長すぎず卑屈すぎない自然な距離感で仕上げます。応募・受注・進捗・納品・遅延・修正・単価交渉・お断りまで対応。</p>
+
+      <div class="block">
+        <h4>使い方</h4>
+        <ol class="steps">
+          <li>伝えたいことをそのまま入力（例：「動画月曜に納品します、間に合わなければ連絡します」）</li>
+          <li>シーンを自動判定し、足りない情報は1〜2問だけ確認</li>
+          <li>【シチュエーション】→【提案文】→【ポイント解説】の形で出力。「他のパターンも」と言えば2〜3案</li>
+        </ol>
+      </div>
+
+      <div class="block">
+        <h4>入力・出力イメージ</h4>
+        <div class="io">
+          <div class="box"><div class="ttl">▼ 入力</div><p>お仕事ありがとうございます、頑張ります</p></div>
+          <div class="box"><div class="ttl">▼ 出力</div><p>「お世話になっております。〇〇です。…」と受注確定の挨拶チャット文＋なぜそう書いたかのポイント</p></div>
+        </div>
+      </div>
+
+      <div class="note">💡 名前は「〇〇」で出力されるので、送信前に自分の名前へ置き換えてください。副業未経験〜初心者でも安心して使えます。</div>
+
+      <div class="btns">
+        <a class="btn primary" href="https://chatgpt.com/g/g-6a0918b493248191ac5e3b81dbf4b04a-oshi-shi-tiyatutowen-zuo-cheng-ai" target="_blank" rel="noopener">🤖 このGPTを開く<span class="ar">↗</span></a>
+      </div>
+    </div>
+
+    <!-- SALES -->
+    <div class="card" id="sales">
+      <div class="top">
+        <div class="ico">📨</div>
+        <div>
+          <h3>営業文生成AI</h3>
+          <span class="tag">クラウドワークス等で「採用される」応募文を生成</span>
+        </div>
+      </div>
+      <p class="lead">クラウドワークス等の募集文を貼ると、発注者が即判断できる<b>採用されるための営業文</b>を生成。狙うのは“採用”だけ。曖昧表現を排除し、稼働時間・納期・継続などをすべて<b>数字</b>で明示。募集要項を最優先で1問1答形式に整理して回答します。</p>
+
+      <div class="block">
+        <h4>使い方</h4>
+        <ol class="steps">
+          <li>応募したい<b>募集文をそのまま貼り付ける</b></li>
+          <li>本名・編集歴・稼働時間・納期などを<b>数字で</b>聞かれるので回答（例：平日19〜23時／初稿は素材共有から3日後）</li>
+          <li>募集要項に1対1で対応した、コピペで使える<b>プレーンテキスト</b>の営業文が完成</li>
+        </ol>
+      </div>
+
+      <div class="block">
+        <h4>このAIが守る原則</h4>
+        <ul class="list">
+          <li>「柔軟に」「できる限り早く」等の曖昧語は禁止 → すべて日数・時間で明示</li>
+          <li>募集要項（必須記載・回答必須項目）を最優先で、照合しやすい箇条書きで回答</li>
+          <li>自分語り・想い・当たり前のことは書かない。評価軸は「具体性・一致性・判断のしやすさ」</li>
+        </ul>
+      </div>
+
+      <div class="note">💡 出力はプレーンテキスト（装飾なし）なので、そのままコピペして応募できます。本名・実際に対応できる数字で答えるのがコツです。</div>
+
+      <div class="btns">
+        <a class="btn primary" href="https://chatgpt.com/g/g-697812825e808191be62f6b6e3f0152c-ying-ye-wen-zuo-cheng-ai" target="_blank" rel="noopener">🤖 このGPTを開く<span class="ar">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">FAQ</span><h2>よくある質問</h2></div>
+    <p class="sec-sub" style="margin-bottom:20px"></p>
+
+    <details>
+      <summary>プラグインが「ウィンドウ ＞ 拡張機能」に出てきません</summary>
+      <div class="body">Premiere Proを<b>完全終了</b>（Mac:⌘+Q／Win:Ctrl+Q）してから起動し直してください。ウィンドウの×だけでは裏で動いたままで反映されません。それでも出ない場合は各マニュアルのトラブル対処を順番にお試しください。</div>
+    </details>
+    <details>
+      <summary>Macで「Appleは検証できませんでした」と出ます</summary>
+      <div class="body">ZIPの検証ロック（quarantine）が原因です。各マニュアルのStep0にあるターミナルコマンドを実行してから、もう一度インストーラをダブルクリックしてください。</div>
+    </details>
+    <details>
+      <summary>Windowsで「WindowsによってPCが保護されました」と出ます</summary>
+      <div class="body">「詳細情報」→「実行」をクリックしてください。ブロックされる場合は、ファイルを右クリック→プロパティ→「ブロックの解除」にチェック→適用してから再実行します。</div>
+    </details>
+    <details>
+      <summary>GPTを開いたら「ログインしてください」と出ます</summary>
+      <div class="body">GPTsの利用にはChatGPTアカウント（無料登録可）でのログインが必要です。ログイン後、もう一度ボタンからアクセスしてください。</div>
+    </details>
+    <details>
+      <summary>テロップ系GPTで「透明背景PNG」は出せますか？</summary>
+      <div class="body">画像生成AIの仕様上、完全な透明背景PNGは出せません。代わりに<b>緑バック</b>で生成しているので、PremiereのUltraキーやCapCutのクロマキーで数秒で抜けます（手順は各画像の下に表示されます）。</div>
+    </details>
+    <details>
+      <summary>AI Cutで3分を超える動画を使いたいです</summary>
+      <div class="body">デモ版は3分（180秒）以下のみ対応です。3分以下にトリミングして検証するか、制限のない正式版をご利用ください。</div>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="support">
+      🆘 不具合・ご質問は <b>V-Pro公式LINE</b> までご連絡ください。<br>
+      <span style="color:var(--sub);font-size:13px">Premiereのバージョン／OS／止まった画面のスクショを添えていただくとスムーズです。</span>
+    </div>
+    <div>本ツールはすべてV-Pro受講生向けの特典として無料配布されています。<br>使用に伴う一切の損害について作者は責任を負いません。大切なプロジェクトはバックアップの上ご使用ください。</div>
+  </div>
+</footer>
+
+</body>
+</html>
